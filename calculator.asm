@@ -53,7 +53,7 @@ Atoui       ; Save registers on the stack.
             movem.l (a7)+,d1/a0
             rts
 
-
+PrintChar 	incbin "PrintChar.bin"
 
 
 
@@ -251,3 +251,4 @@ NextOp      ; If the character is null (end of string),
             ; Data
             ; ==============================
 
+sTest 		dc.b "Hello World",0
