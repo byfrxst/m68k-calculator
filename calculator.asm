@@ -115,6 +115,31 @@ IsCharError ; Save registers on the stack.
             rts
 
 
+
+StrLen      ; Initialize the character counter to 0.
+            ; (D0 = character counter).
+            clr.l   d0
+
+\loop       ; Test if a character is null.
+            ; A0 is incremented by one
+            ; (it now points to the next character).
+            tst.b   (a0)+
+
+            ; If the tested character is null, it is the end of string.
+            ; We can exit.
+            beq     \quit
+
+            ; Otherwise, the counter is incremented by one.
+            ; Then, branch to loop.
+            addq.l  #1,d0
+            bra     \loop
+
+\quit       ; Stop the program.
+            illegal
+            org     $550
+
+
+
 IsMaxError  ; Save registers on the stack.
             movem.l d0/a0,-(a7)
 
