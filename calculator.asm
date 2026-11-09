@@ -275,6 +275,63 @@ NextOp      ; If the character is null (end of string),
 \quit       ; Return from subroutine.
             rts
 
+GetNum      ; Save registers on the stack.
+            movem.l d1/a1/a2,-(a7)
+
+            ; Save the original D0 and A0 on the stack in case of an error.
+            ; If  returns False, A0.L and D0.L must not change.
+            movem.l d0/a0,-(a7)
+            
+            ; Use A1 and A2 to flank a number.
+            ; A1 points to the start of the number.
+            movea.l a0,a1
+
+            ; use the NextOp subroutine to find the next operator of null character.
+            jsr     NextOp
+
+            ; A2 points to the operator or null character flanking at the end of the number.
+            movea.l a0,a2
+
+            ; Use D1 to store the character that follows the number.
+            move.b  (a2),d1
+
+            ; Isolate the number from the string by replacing the character that follows it by the null character.
+            clr.b   a2
+
+            ; Use the Convert subroutine to convert the isolatred number.
+            ; Converts expects the string pointer in A0, so move A1 into A0.
+            movea.l a1,a0
+            jsr     Convert
+
+            ; Convert returns Z = 1 on sucess and Z = 0 on error.
+            beq     \sucess
+
+\error      ; Replaced the character saved in D1 in his original memory location.
+            move.b  d1,(a2)
+            ; Restored the original D0 and A0 since a convertion error occured.
+            movem.l (a7)+,d0/a0
+
+            ; Return Z = 0 (error).
+            andi.b  #%11111011,ccr
+            bra     \quit
+
+\sucess     ; Replaced the character saved in D1 in his original memory location.
+            move.b  d1,(a2)
+
+            ; Conversion was right 
+            ; Discards the saved original D0 and A0 from the stack.
+            addq.l #8,a7
+
+            ; A0.L returns the address of the character that follows the converted number.
+            movea.l a2,a0
+            
+            ; Return Z = 1 (no error).
+            ori.b   #%00000100,ccr
+
+\quit       ; Restore registers from the stack and return from subroutine.
+            movem.l (a7)+,d1/a1/a2
+            rts
+
 
             ; ==============================
             ; Data
