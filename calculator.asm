@@ -116,7 +116,10 @@ IsCharError ; Save registers on the stack.
 
 
 
-StrLen      ; Initialize the character counter to 0.
+StrLen      ; Save A0 on the stack.
+            move.l  a0,-(a7)       
+
+            ; Initialize the character counter to 0.
             ; (D0 = character counter).
             clr.l   d0
 
@@ -135,8 +138,9 @@ StrLen      ; Initialize the character counter to 0.
             bra     \loop
 
 \quit       ; Stop the program.
-            illegal
-            org     $550
+            ; Restore AO from the stack.
+            movea.l (a7)+,a0
+            rts
 
 
 
