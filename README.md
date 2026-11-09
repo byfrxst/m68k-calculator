@@ -7,6 +7,7 @@ The core subroutines for memory manipulation and string processing are implement
 
 ## Features Implemented
 
+* **String Length Calculation (`StrLen`)**: Computes the length of null-terminated strings for boundary checking.
 * **String Parsing & Cleanup (`RemoveSpace`)**: Dynamically reads input strings and strips out all whitespace to prepare for evaluation.
 * **Operator Detection (`NextOp`)**: Scans user input to identify basic arithmetic operators (`+`, `-`, `*`, `/`).
 * **Strict Input Validation (`IsCharError`)**: Iterates through the input to ensure only valid digits (`0-9`) are processed.
