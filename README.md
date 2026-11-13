@@ -26,17 +26,22 @@ The mathematical evaluation engine and string conversion routines are now implem
 ## Getting Started
 
 ### Prerequisites
-To assemble and run this project, you will need an m68k emulator. [EASy68k](http://www.easy68k.com/) is highly recommended as it provides an integrated editor, assembler, and simulator.
+To edit, assemble, and run this project, you will need:
+* **Geany**: A lightweight text editor and IDE.
+* **m68k Toolchain**: An assembler (such as `vasmm68k_mot`) and an emulator (such as `qemu-m68k` or your specific course emulator).
+* *Note: Ensure your Geany Build Commands (Build -> Set Build Commands) are properly configured to use your m68k assembler and emulator.*
 
 ### Running the Project
 1. Clone this repository:
    ```bash
    git clone [https://github.com/your-username/m68k-calculator.git](https://github.com/your-username/m68k-calculator.git)
    ```
+2. Ensure PrintChar.bin is located in the same directory as the source file.
 
- * Open ``calculator.asm`` in your m68k emulator (e.g., EASy68k).
- * Ensure PrintChar.bin is located in the same directory as the source file.
- * Assemble the source code.
- * Run the generated executable.
+3. Open ``calculator.asm`` in your m68k emulator
+
+4. Compile/Assemble the code by clicking Build (or pressing ``F8``/``F9``, depending on your Geany configuration).
+
+5. Run the generated executable by clicking Execute (or pressing F5).
 
 Note: The Main routine currently triggers an illegal instruction as a placeholder. Future commits will implement the primary calculator loop here.
