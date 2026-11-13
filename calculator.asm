@@ -397,6 +397,55 @@ GetExpr     ; Save registers on the stack.
             rts
 
 
+Uitoa       ; Save registers on the stack.
+            movem.l d0/a0,-(a7)
+
+            ; Push the null character (end of string) onto the stack.
+            clr.w -(a7)
+
+\loop       ; Limit D0 to 16 bits for the division.
+            ; (Only the 16 LSBs hold the number to divide.)
+            andi.l #$ffff,d0
+
+            ; Divide D0 by 10 in order to get the remainder.
+            ; The quotient is stored in the 16 LSBs.
+            ; The remainder is stored in the 16 MSBs.
+            divu.w #10,d0
+
+            ; Move the remainder into the 16 LSBs.
+            ; (The quotient moves to the 16 MSBs.)
+            swap d0
+
+            ; Convert the remainder into an ASCII character (8-bit operation).
+            addi.b #'0',d0
+
+            ; Push the character onto the stack (16-bit operation).
+            move.w d0,-(a7)
+
+            ; Move back the quotient into the 16 LSBs.
+            swap d0
+
+            ; If the quotient is not null,
+            ; there are still some digits to be converted.
+            ; So, branch to loop.
+            tst.w d0
+            bne \loop
+
+            ; Otherwise, all the digits have been converted.
+            ; They must be moved into the string.
+
+\writeChar  ; Pop a character off the stack (16-bit operation).
+            move.w (a7)+,d0
+
+            ; And move it into the string (8-bit operation).
+            move.b d0,(a0)+
+
+            ; Continue as long as the character is not null.
+            bne \writeChar
+
+            ; Restore registers from the stack and return from subroutine.
+            movem.l (a7)+,d0/a0
+            rts
 
 
             ; ==============================
