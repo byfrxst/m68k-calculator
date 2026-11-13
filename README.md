@@ -3,10 +3,13 @@
 A mathematical calculator developed in **Motorola 68000 (m68k) Assembly**. This project was created as part of an assembly language programming course in 2nd year at EPITA to explore low-level processor architecture, string manipulation, and algorithmic logic without the use of high-level libraries.
 
 ## Status: WIP
-The core subroutines for memory manipulation and string processing are implemented. The main execution loop linking these subroutines to evaluate full mathematical expressions is currently under development.
+The mathematical evaluation engine and string conversion routines are now implemented. The program can parse sequential operators and calculate expressions. The final step remaining is to build the `Main` execution loop to handle user I/O and link the components together.
 
 ## Features Implemented
 
+* **Expression Evaluation (`GetExpr`)**: Parses and calculates full mathematical expressions sequentially. Supports addition, subtraction, multiplication, and division, including division-by-zero protection.
+* **Number Extraction (`GetNum`)**: Isolates and extracts individual operands from a larger string expression for sequential processing.
+* **Integer to ASCII Conversion (`Uitoa`)**: Converts computed mathematical integer results back into printable base-10 string characters using the stack.
 * **String Length Calculation (`StrLen`)**: Computes the length of null-terminated strings for boundary checking.
 * **String Parsing & Cleanup (`RemoveSpace`)**: Dynamically reads input strings and strips out all whitespace to prepare for evaluation.
 * **Operator Detection (`NextOp`)**: Scans user input to identify basic arithmetic operators (`+`, `-`, `*`, `/`).
