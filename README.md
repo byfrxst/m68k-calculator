@@ -27,8 +27,7 @@ The mathematical evaluation engine and string conversion routines are now implem
 
 ### Prerequisites
 To edit, assemble, and run this project, you will need:
-* **Geany**: A lightweight text editor and IDE.
-* **m68k Toolchain**: An assembler (such as `vasmm68k_mot`) and an emulator (such as `qemu-m68k` or your specific course emulator).
+* **[Geany](https://www.geany.org/)**: A lightweight text editor and IDE.
 * *Note: Ensure your Geany Build Commands (Build -> Set Build Commands) are properly configured to use your m68k assembler and emulator.*
 
 ### Running the Project
