@@ -41,6 +41,6 @@ To edit, assemble, and run this project, you will need:
 
 4. Compile/Assemble the code by clicking Build (or pressing ``F8``/``F9``, depending on your Geany configuration).
 
-5. Run the generated executable by clicking Execute (or pressing F5).
+5. Run the generated executable by clicking Execute (or pressing ``F5``).
 
 Note: The Main routine currently triggers an illegal instruction as a placeholder. Future commits will implement the primary calculator loop here.
