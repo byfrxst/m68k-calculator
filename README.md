@@ -22,6 +22,7 @@ The mathematical evaluation engine and string conversion routines are now implem
 
 * `calculator.asm`: The main assembly source file containing the vector initialization, data sections, and logical subroutines.
 * `PrintChar.bin`: An external binary dependency required for displaying characters (imported via `incbin`).
+* `GetInput.bin`: An external binary dependency required for getting a string of character keyed in by a user (imported via `incbin`).
 
 ## Getting Started
 
@@ -35,7 +36,7 @@ To edit, assemble, and run this project, you will need:
    ```bash
    git clone [https://github.com/your-username/m68k-calculator.git](https://github.com/your-username/m68k-calculator.git)
    ```
-2. Ensure PrintChar.bin is located in the same directory as the source file.
+2. Ensure ``PrintChar.bin`` and ``GetInput.bin`` are located in the same directory as the source file.
 
 3. Open ``calculator.asm`` in your m68k emulator
 
