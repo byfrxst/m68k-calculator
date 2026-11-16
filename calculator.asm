@@ -13,7 +13,11 @@ vector_001  dc.l    Main
             org     $500
 
 Main        
-
+            ; Itoa Testing
+            ; movea.l #res,a0
+            ; move.w  -1000,d0
+            ; jsr     Itoa
+            
             illegal
 
             ; ==============================
@@ -453,20 +457,21 @@ Itoa        ; Save registers on the stack.
 
             ; Test if the 16-bit signed integer is negative.
             tst.w d0
-            bge \positive
+            bpl \positive
 
             ; If negative, put the '-' character in the string and advance A0.
-            move.b #'-',(a0)+
+            move.l #'-',(a0)+
 
             ; Take the additive inverse (negate / 2-complement) of the number.
             neg.w d0
 
-\positive   ; Call Uitoa to convert the positive value.
+\positive   ; Call Uitoa to convert the positive value
             jsr Uitoa
 
-\quit       ; Restore registers from the stack and return from subroutine.
+\quit      ; Restore registers from the stack and return from subroutine.
             movem.l (a7)+,d0/a0
             rts
+            
 
 
             ; ==============================
@@ -474,3 +479,4 @@ Itoa        ; Save registers on the stack.
             ; ==============================
 
 sTest 		dc.b    "Hello World",0
+res         ds.b    60
