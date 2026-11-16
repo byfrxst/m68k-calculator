@@ -1,4 +1,4 @@
-# m68k Assembly Calculator 
+# Motorola 68000 Assembly Calculator 
 
 A mathematical calculator developed in **Motorola 68000 (m68k) Assembly**. This project was created as part of an assembly language programming course in 2nd year at EPITA to explore low-level processor architecture, string manipulation, and algorithmic logic without the use of high-level libraries.
 
