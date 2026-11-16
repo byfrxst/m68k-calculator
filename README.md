@@ -8,6 +8,8 @@ The mathematical evaluation engine and string conversion routines are now implem
 ## Features Implemented
 
 * **Expression Evaluation (`GetExpr`)**: Parses and calculates full mathematical expressions sequentially. Supports addition, subtraction, multiplication, and division, including division-by-zero protection.
+* **Signed Integer to ASCII Conversion (`Itoa`)**: Converts 16-bit signed integers into printable string characters, properly handling negative signs and leveraging `Uitoa`.
+* **Expression Evaluation (`GetExpr`)**: Parses and calculates full mathematical expressions sequentially. Supports addition, subtraction, multiplication, and division, including division-by-zero protection.
 * **Number Extraction (`GetNum`)**: Isolates and extracts individual operands from a larger string expression for sequential processing.
 * **Integer to ASCII Conversion (`Uitoa`)**: Converts computed mathematical integer results back into printable base-10 string characters using the stack.
 * **String Length Calculation (`StrLen`)**: Computes the length of null-terminated strings for boundary checking.

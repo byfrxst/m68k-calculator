@@ -448,6 +448,27 @@ Uitoa       ; Save registers on the stack.
             rts
 
 
+Itoa        ; Save registers on the stack.
+            movem.l d0/a0,-(a7)
+
+            ; Test if the 16-bit signed integer is negative.
+            tst.w d0
+            bge \positive
+
+            ; If negative, put the '-' character in the string and advance A0.
+            move.b #'-',(a0)+
+
+            ; Take the additive inverse (negate) of the number.
+            neg.w d0
+
+\positive   ; Call Uitoa to convert the positive value.
+            jsr Uitoa
+
+\quit       ; Restore registers from the stack and return from subroutine.
+            movem.l (a7)+,d0/a0
+            rts
+
+
             ; ==============================
             ; Data
             ; ==============================
