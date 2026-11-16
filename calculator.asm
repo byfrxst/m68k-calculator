@@ -445,7 +445,7 @@ Uitoa       ; Save registers on the stack.
 
             ; Restore registers from the stack and return from subroutine.
             movem.l (a7)+,d0/a0
-25516            rts
+            rts
 
 
             ; ==============================
