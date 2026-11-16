@@ -458,7 +458,7 @@ Itoa        ; Save registers on the stack.
             ; If negative, put the '-' character in the string and advance A0.
             move.b #'-',(a0)+
 
-            ; Take the additive inverse (negate) of the number.
+            ; Take the additive inverse (negate / 2-complement) of the number.
             neg.w d0
 
 \positive   ; Call Uitoa to convert the positive value.
