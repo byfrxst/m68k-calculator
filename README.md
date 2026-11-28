@@ -2,24 +2,22 @@
 
 A mathematical calculator developed in **Motorola 68000 (m68k) Assembly**. This project was created as part of an assembly language programming course in 2nd year at EPITA to explore low-level processor architecture, string manipulation, and algorithmic logic without the use of high-level libraries.
 
-## Status: v1 Completed (v2 Planned)
-* **v1 (Current)**: Full end-to-end calculator with sequential left-to-right evaluation (`+`, `-`, `*`, `/`), user input via `GetInput`, whitespace removal, error handling, signed integer conversion (`Itoa`), and console output via `Print`.
-* **v2 (Upcoming)**: Refactoring expression evaluation to support standard operator precedence (`*` and `/` before `+` and `-`) by splitting `NextOp`, `GetNum`, and `GetExpr` into two-tier subroutines.
+## Status: v2 Completed
+The calculator is fully implemented with standard arithmetic operator precedence (`*` and `/` evaluated before `+` and `-`), user input handling, whitespace cleanup, overflow/syntax validation, and signed integer output.
 
-## Features Implemented (v1)
+## Features Implemented 
 
-* **Expression Evaluation (`GetExpr`)**: Parses and calculates full mathematical expressions sequentially. Supports addition, subtraction, multiplication, and division, including division-by-zero protection.
-* **Signed Integer to ASCII Conversion (`Itoa`)**: Converts 16-bit signed integers into printable string characters, properly handling negative signs and leveraging `Uitoa`.
-* **Expression Evaluation (`GetExpr`)**: Parses and calculates full mathematical expressions sequentially. Supports addition, subtraction, multiplication, and division, including division-by-zero protection.
-* **Number Extraction (`GetNum`)**: Isolates and extracts individual operands from a larger string expression for sequential processing.
-* **Integer to ASCII Conversion (`Uitoa`)**: Converts computed mathematical integer results back into printable base-10 string characters using the stack.
-* **String Length Calculation (`StrLen`)**: Computes the length of null-terminated strings for boundary checking.
-* **String Parsing & Cleanup (`RemoveSpace`)**: Dynamically reads input strings and strips out all whitespace to prepare for evaluation.
-* **Operator Detection (`NextOp`)**: Scans user input to identify basic arithmetic operators (`+`, `-`, `*`, `/`).
-* **Strict Input Validation (`IsCharError`)**: Iterates through the input to ensure only valid digits (`0-9`) are processed.
-* **Overflow Protection (`IsMaxError`)**: Prevents crashes by validating that input values do not exceed `32,767` (the maximum positive value for a 16-bit signed integer).
-* **ASCII to Integer Conversion (`Atoui` / `Convert`)**: Converts raw string character inputs into base-10 numerical values in processor registers for arithmetic operations.
-* **Console Output (`Print`)**: Handles character-by-character output to the screen.
+- **Hierarchical Expression Evaluation (`GetExpr1` / `GetExpr2`)**: Evaluates expressions respecting operator precedence—`GetExpr2` handles additions and subtractions (`+`, `-`), while `GetExpr1` evaluates higher-priority multiplications and divisions (`*`, `/`) with division-by-zero protection.
+- **Term & Operand Extraction (`GetNum1` / `GetNum2`)**: Isolates individual numbers (`GetNum1`) and multiplicative/divisive sub-expressions (`GetNum2`) using temporary null-termination.
+- **Tiered Operator Detection (`NextOp1` / `NextOp2`)**: Scans strings separately for low-precedence operators (`+`, `-`) and high-precedence operators (`*`, `/`).
+- **Signed Integer to ASCII Conversion (`Itoa`)**: Converts 16-bit signed integers into printable string characters, handling negative signs (`-`) and delegating digit conversion to `Uitoa`.
+- **Unsigned Integer to ASCII Conversion (`Uitoa`)**: Converts integer values into base-10 ASCII characters using the stack.
+- **String Length Calculation (`StrLen`)**: Computes the length of null-terminated strings for boundary checks.
+- **String Parsing & Cleanup (`RemoveSpace`)**: Strips whitespace characters in place from the input string prior to evaluation.
+- **Strict Input Validation (`IsCharError`)**: Verifies that characters are valid digits (`0-9`).
+- **Overflow Protection (`IsMaxError`)**: Ensures input values do not exceed `32,767` (maximum positive 16-bit signed integer).
+- **ASCII to Integer Conversion (`Atoui` / `Convert`)**: Validates and converts base-10 numeric strings into integer register values.
+- **Console I/O (`Print` / `GetInput`)**: Displays strings character-by-character and reads user input into a 60-byte buffer.
 
 ## Project Structure
 
