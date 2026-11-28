@@ -295,21 +295,31 @@ Print       ; Save registers on the stack.
             rts
 
 
-NextOp      ; If the character is null (end of string),
-            ; the string does not contain any operators.
-            ; A0 points to the null character. Branch to \quit.
+NextOp1     ; If the character is null (end of string),
+            ; the string does not contain any '+' or '-' operators.
             tst.b   (a0)
             beq     \quit
 
-            ; Compare successively the character to the 4 operators.
-            ; If the character is an operator, branch to \quit.
-            ; (A0 holds the address of the operator.)
+            ; Compare the character to '+' and '-'.
             cmpi.b  #'+',(a0)
             beq     \quit
 
             cmpi.b  #'-',(a0)
             beq     \quit
 
+            ; Go on with the next character.
+            addq.l  #1,a0
+            bra     NextOp1
+
+\quit       rts
+
+
+NextOp2     ; If the character is null (end of string),
+            ; the string does not contain any '*' or '/' operators.
+            tst.b   (a0)
+            beq     \quit
+
+            ; Compare the character to '*' and '/'.
             cmpi.b  #'*',(a0)
             beq     \quit
 
@@ -318,10 +328,9 @@ NextOp      ; If the character is null (end of string),
 
             ; Go on with the next character.
             addq.l  #1,a0
-            bra     NextOp
+            bra     NextOp2
 
-\quit       ; Return from subroutine.
-            rts
+\quit       rts
 
 GetNum      ; Save registers on the stack.
             movem.l d1/a1-a2,-(a7)
