@@ -2,10 +2,11 @@
 
 A mathematical calculator developed in **Motorola 68000 (m68k) Assembly**. This project was created as part of an assembly language programming course in 2nd year at EPITA to explore low-level processor architecture, string manipulation, and algorithmic logic without the use of high-level libraries.
 
-## Status: WIP
-The mathematical evaluation engine and string conversion routines are now implemented. The program can parse sequential operators and calculate expressions. The final step remaining is to build the `Main` execution loop to handle user I/O and link the components together.
+## Status: v1 Completed (v2 Planned)
+* **v1 (Current)**: Full end-to-end calculator with sequential left-to-right evaluation (`+`, `-`, `*`, `/`), user input via `GetInput`, whitespace removal, error handling, signed integer conversion (`Itoa`), and console output via `Print`.
+* **v2 (Upcoming)**: Refactoring expression evaluation to support standard operator precedence (`*` and `/` before `+` and `-`) by splitting `NextOp`, `GetNum`, and `GetExpr` into two-tier subroutines.
 
-## Features Implemented
+## Features Implemented (v1)
 
 * **Expression Evaluation (`GetExpr`)**: Parses and calculates full mathematical expressions sequentially. Supports addition, subtraction, multiplication, and division, including division-by-zero protection.
 * **Signed Integer to ASCII Conversion (`Itoa`)**: Converts 16-bit signed integers into printable string characters, properly handling negative signs and leveraging `Uitoa`.

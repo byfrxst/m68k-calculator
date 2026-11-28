@@ -2,8 +2,8 @@
             ; Vector Initialization
             ; ==============================
 
-            org     $4
-
+            org     $0
+vector_000  dc.l    $ffb500
 vector_001  dc.l    Main
 
             ; ==============================
@@ -12,13 +12,57 @@ vector_001  dc.l    Main
 
             org     $500
 
-Main        
-            ; Itoa Testing
-            ; movea.l #res,a0
-            ; move.w  -1000,d0
-            ; jsr     Itoa
+Main        ; Display the following message: "Enter an expression:"
+            ; (The message is displayed in the top left-hand corner.)
+            movea.l #sInput,a0
+            clr.b d1
+            clr.b d2
+            jsr Print
+
+            ; Get the user expression.
+            ; (The string is stored in the memory location sBuffer.)
+            ; (It is displayed two lines below the previous message.)
+            movea.l #sBuffer,a0
+            addq.b #2,d2
+            move.l #60000,d3
+            move.l #8000,d4
+            jsr GetInput
+
+            ; Remove spaces.
+            jsr RemoveSpace
+
+            ; Display the following message (two lines below): "Result:"
+            movea.l #sResult,a0
+            addq.b #2,d2
+            jsr Print
+
+            ; Increment the line number by 2.
+            addq.b #2,d2
+
+            ; Calculate the result (result -> D0.L).
+            ; If error, branch to \error.
+            movea.l #sBuffer,a0
+            jsr GetExpr
+            bne \error
             
+\noError    ; No error occurs.
+            ; Convert the integer result into a string.
+            ; The string is stored in the address sBuffer (A0 = sBuffer).
+            jsr Itoa
+
+            ; Display the result and exit.
+            jsr Print
+            bra \quit
+
+\error      ; An error occurs.
+            ; Display an error message.
+            movea.l #sError,a0
+            jsr Print
+
+\quit       ; Breakpoint.
             illegal
+
+
 
             ; ==============================
             ; Subroutines
@@ -474,6 +518,9 @@ Itoa        ; Save registers on the stack.
             rts
 
             
+GetInput    incbin "GetInput.bin"
+
+PrintChar   incbin "PrintChar.bin"
 
 
             ; ==============================
@@ -481,4 +528,9 @@ Itoa        ; Save registers on the stack.
             ; ==============================
 
 sTest 		dc.b    "Hello World",0
-res         ds.b    60
+
+sInput      dc.b    "Enter an expression:",0
+sResult     dc.b    "Result:",0
+sError      dc.b    "Error",0
+sBuffer     ds.b    60
+
