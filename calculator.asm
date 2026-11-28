@@ -394,72 +394,78 @@ GetNum2     ; Save registers on the stack.
             rts
 
 
-GetExpr     ; Save registers on the stack.
+GetExpr1    ; Save registers on the stack.
             movem.l d1-d2/a0,-(a7)
 
-            ; Convert the first number of the expression (result -> D0).
-            ; If error, return false.
-            jsr GetNum
-            bne \false
+            ; Convert the first number of the term (result -> D0).
+            jsr     GetNum1
+            bne     \false
+            move.l  d0,d1
 
-            ; The first number is stored in D1.
-            ; (D1 is used to contain the result of the successive operations.)
-            move.l d0,d1
-
-\loop       ; The operator or the null character is stored in D2.
-            ; If it is the null character, return true (no error).
-            move.b (a0)+,d2
-            beq \true
+\loop       ; Load the operator ('*', '/') or null character in D2.
+            move.b  (a0)+,d2
+            beq     \true
 
             ; Convert the next number (result -> D0).
-            ; If error, return false.
-            jsr GetNum
-            bne \false
+            jsr     GetNum1
+            bne     \false
 
-            ; Determine the operation to perform (+, -, *, /).
-            cmp.b #'+',d2
-            beq \add
+            ; Determine the operation to perform (*, /).
+            cmp.b   #'/',d2
+            beq     \divide
 
-            cmp.b #'-',d2
-            beq \subtract
+\multiply   muls.w  d0,d1
+            bra     \loop
 
-            cmp.b #'*',d2
-            beq \multiply
+\divide     tst.w   d0
+            beq     \false
+            divs.w  d0,d1
+            ext.l   d1
+            bra     \loop
 
-            bra \divide
+\false      andi.b  #%11111011,ccr
+            bra     \quit
 
- 
-\add        ; Perform the operation and branch to loop.
-            add.l d0,d1
-            bra \loop
-            
-\subtract   sub.l d0,d1
-            bra \loop
-            
-\multiply   muls.w d0,d1
-            bra \loop
+\true       move.l  d1,d0
+            ori.b   #%00000100,ccr
 
-\divide     ; If the divisor is null (division by 0), return false (error).
-            tst.w d0
-            beq \false
+\quit       movem.l (a7)+,d1-d2/a0
+            rts
 
-            ; The quotient is 16 bits wide.
-            ; Perform a sign extend operation to increase the length to 32 bits.
-            divs.w d0,d1
-            ext.l d1
-            bra \loop
 
-\false      ; Return Z = 0 (error).
-            andi.b #%11111011,ccr
-            bra \quit
+GetExpr2    ; Save registers on the stack.
+            movem.l d1-d2/a0,-(a7)
 
-\true       ; Return Z = 1 (no error).
-            ; Copy the final result into D0.
-            move.l d1,d0
-            ori.b #%00000100,ccr
+            ; Convert the first term of the expression (result -> D0).
+            jsr     GetNum2
+            bne     \false
+            move.l  d0,d1
 
-\quit       ; Restore registers from the stack and return from subroutine.
-            movem.l (a7)+,d1-d2/a0
+\loop       ; Load the operator ('+', '-') or null character in D2.
+            move.b  (a0)+,d2
+            beq     \true
+
+            ; Convert the next term (result -> D0).
+            jsr     GetNum2
+            bne     \false
+
+            ; Determine the operation to perform (+, -).
+            cmp.b   #'-',d2
+            beq     \subtract
+
+\add        add.l   d0,d1
+            bra     \loop
+
+\subtract   sub.l   d0,d1
+            bra     \loop
+
+\false      andi.b  #%11111011,ccr
+            bra     \quit
+
+\true       move.l  d1,d0
+            ori.b   #%00000100,ccr
+
+\quit       movem.l (a7)+,d1-d2/a0
             rts
 
 
