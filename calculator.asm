@@ -332,56 +332,65 @@ NextOp2     ; If the character is null (end of string),
 
 \quit       rts
 
-GetNum      ; Save registers on the stack.
+GetNum1     ; Save registers on the stack.
             movem.l d1/a1-a2,-(a7)
 
             ; Store the address of the string in A1.
             movea.l a0,a1
 
-            ; Find the next operator or the null character
-            ; (meaning the character that follows the number),
-            ; and store its address in A2.
-            jsr NextOp
+            ; Find the next operator ('*' or '/') or null character.
+            jsr     NextOp2
             movea.l a0,a2
 
-            ; Store the operator or the null character in D1.
-            move.b (a2),d1
+            ; Save the operator or null character in D1 and isolate the number.
+            move.b  (a2),d1
+            clr.b   (a2)
 
-            ; Replace the operator by the null character.
-            clr.b (a2)
-
-            ; Convert the number
-            ; (A0 must hold the memory location of the number).
+            ; Convert the number.
             movea.l a1,a0
-            jsr Convert
+            jsr     Convert
+            beq     \true
 
-            ; If no error occurs,
-            ; D0 holds the integer value of the number.
-            ; We can return true (no error).
-            beq \true
+\false      move.b  d1,(a2)
+            andi.b  #%11111011,ccr
+            bra     \quit
 
-\false      ; Return false (error).
-            ; D0 has not been modified.
-            ; A0 points to the string.
-            ; We just have to restore the operator held in D1.
-            move.b d1,(a2)
-
-            ; And return Z = 0.
-            andi.b #%11111011,ccr
-            bra \quit
-
-\true       ; Return true (no error).
-            ; First, restore the operator held in D1.
-            move.b d1,(a2)
-
-            ; Then, store the address that follows the number in A0.
+\true       move.b  d1,(a2)
             movea.l a2,a0
+            ori.b   #%00000100,ccr
 
-            ; Finally, return Z = 1.
-            ori.b #%00000100,ccr
+\quit       movem.l (a7)+,d1/a1-a2
+            rts
 
-\quit       ; Restore registers from the stack and return from subroutine.
-            movem.l (a7)+,d1/a1-a2
+
+GetNum2     ; Save registers on the stack.
+            movem.l d1/a1-a2,-(a7)
+
+            ; Store the address of the string in A1.
+            movea.l a0,a1
+
+            ; Find the next operator ('+' or '-') or null character.
+            jsr     NextOp1
+            movea.l a0,a2
+
+            ; Save the operator or null character in D1 and isolate the term.
+            move.b  (a2),d1
+            clr.b   (a2)
+
+            ; Evaluate the term (which may contain '*' and '/').
+            movea.l a1,a0
+            jsr     GetExpr1
+            beq     \true
+
+\false      move.b  d1,(a2)
+            andi.b  #%11111011,ccr
+            bra     \quit
+
+\true       move.b  d1,(a2)
+            movea.l a2,a0
+            ori.b   #%00000100,ccr
+
+\quit       movem.l (a7)+,d1/a1-a2
             rts
 
 
