@@ -42,8 +42,8 @@ Main        ; Display the following message: "Enter an expression:"
             ; Calculate the result (result -> D0.L).
             ; If error, branch to \error.
             movea.l #sBuffer,a0
-            jsr GetExpr
-            bne \error
+            jsr     GetExpr2
+            bne     \error
             
 \noError    ; No error occurs.
             ; Convert the integer result into a string.
